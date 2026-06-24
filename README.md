@@ -1,48 +1,48 @@
-# Mental Wellness Practice Suggester - Learn LangGraph Step by Step
+# Cybersecurity Risk Advisor - Learn LangGraph Step by Step
 
-A beginner-friendly LangGraph project that suggests personalized calming
-practices based on how a user is feeling.
+A beginner-friendly LangGraph project that generates a personalised cybersecurity
+risk assessment report based on a user's system or app description.
 
 The project demonstrates a clear LangGraph pattern:
 
 ```text
-[User Feeling]
-      |
-      v
-understand_mood
-      |
-      +--> suggest_breathing ----+
-      +--> suggest_mindfulness --+--> pick_best_practice
-      +--> suggest_movement -----+          |
-                                         conditional
-                                      /              \
-                              quick_practice     deep_practice
-                                      |              |
-                                     END            END
+[System Description]
+        |
+        v
+  read_system_info
+        |
+        +--> identify_vulnerabilities ----+
+        +--> assess_data_exposure --------+--> evaluate_risk_level
+        +--> recommend_safeguards --------+          |
+                                               conditional
+                                           /               \
+                              standard_security_report   high_risk_security_report
+                                           |               |
+                                          END             END
 ```
 
 ---
 
 ## What This Project Does
 
-A user enters a feeling such as:
+A user enters a description of their system or app such as:
 
-- `I feel stressed before my exam`
-- `I cannot sleep and my mind is racing`
-- `I feel anxious and overwhelmed`
+- `I have a Flask web app on AWS EC2 with a PostgreSQL database`
+- `A static blog deployed to GitHub Pages with no backend`
+- `An internal dashboard behind a corporate VPN with SSO and MFA`
 
 The graph then:
 
-1. Understands the user mood.
-2. Runs three specialist suggestion nodes in parallel:
-   - breathing specialist
-   - mindfulness specialist
-   - gentle movement specialist
-3. Uses a decision node to choose whether the user needs:
-   - a quick practice under 5 minutes, or
-   - a deeper 10-15 minute session
-4. Routes to the correct final node.
-5. Prints the personalized wellness practice and message log.
+1. Reads and acknowledges the system description.
+2. Runs three specialist analysis nodes in parallel:
+   - vulnerability identifier
+   - data exposure assessor
+   - safeguards recommender
+3. Uses a decision node to determine whether the system is:
+   - standard risk, or
+   - high risk
+4. Routes to the correct final report node.
+5. Prints the personalised security report and message log.
 
 ---
 
@@ -50,12 +50,12 @@ The graph then:
 
 | Concept | Where It Appears |
 |---|---|
-| State | `WellnessState` Pydantic model |
-| Nodes | `understand_mood`, `suggest_breathing`, `suggest_mindfulness`, `suggest_movement`, `pick_best_practice`, `quick_practice`, `deep_practice` |
-| Parallel execution | Three suggestion nodes run after `understand_mood` |
-| Fan-in | All three specialist suggestions flow into `pick_best_practice` |
-| Conditional edges | `route_after_decision` sends the graph to quick or deep practice |
-| Final output | `quick_practice` or `deep_practice` |
+| State | `CyberSecurityAnalysis` Pydantic model |
+| Nodes | `read_system_info`, `identify_vulnerabilities`, `assess_data_exposure`, `recommend_safeguards`, `evaluate_risk_level`, `standard_security_report`, `high_risk_security_report` |
+| Parallel execution | Three specialist nodes run after `read_system_info` |
+| Fan-in | All three specialist outputs flow into `evaluate_risk_level` |
+| Conditional edges | `route_after_decision` sends the graph to standard or high risk report |
+| Final output | `standard_security_report` or `high_risk_security_report` |
 | Message accumulation | `messages: Annotated[list, operator.add]` |
 
 ---
@@ -63,12 +63,10 @@ The graph then:
 ## Project Files
 
 ```text
-mental_wellness_graph.py   Main LangGraph project
-architecture.md            Architecture explanation
-architecture.drawio        Diagram source file
-requirements.txt           Python dependencies
-.env.example               Example environment file
-.gitignore                 Ignored local files
+cybersecurity_risk_graph.py   Main LangGraph project
+requirements.txt              Python dependencies
+.env.example                  Example environment file
+.gitignore                    Ignored local files
 ```
 
 ---
@@ -112,27 +110,43 @@ Never commit your real `.env` file.
 ### 4. Run the project
 
 ```powershell
-python mental_wellness_graph.py
+python cybersecurity_risk_graph.py
 ```
 
 ---
 
 ## Expected Flow
 
-Example input:
+Example input (high risk):
 
 ```text
-I feel anxious and overwhelmed because I have too much work.
+I have a web app built with Flask running on an AWS EC2 instance.
+It uses a PostgreSQL database with hardcoded credentials in the source code.
+Users log in with username and password stored as plain MD5 hashes.
+The app exposes a REST API with no rate limiting, and the EC2 security group
+allows inbound traffic on all ports from 0.0.0.0/0.
+There's no HTTPS — everything runs over HTTP on port 80.
+```
+
+Example input (standard risk):
+
+```text
+A simple personal blog built with Hugo (static site generator).
+It is deployed to GitHub Pages with HTTPS enforced.
+There is no login, no database, no backend, no API, no forms,
+no user input, and no third-party scripts.
+All content is public and read-only.
+No sensitive data is collected or stored anywhere.
 ```
 
 The graph will:
 
-1. Acknowledge the feeling.
-2. Generate a breathing technique.
-3. Generate a mindfulness or grounding exercise.
-4. Generate a gentle movement suggestion.
-5. Decide whether the user needs a quick or deeper practice.
-6. Print the final personalized practice.
+1. Read and summarise the system description.
+2. Identify system vulnerabilities.
+3. Assess data exposure risks.
+4. Recommend safeguards.
+5. Evaluate whether the system is high risk or standard risk.
+6. Print the final security report.
 7. Print the message log showing which nodes executed.
 
 ---
@@ -141,22 +155,22 @@ The graph will:
 
 | Step | What Happens | File |
 |---|---|---|
-| 1 | Define `WellnessState` | `mental_wellness_graph.py` |
-| 2 | Initialize `ChatOpenAI` | `mental_wellness_graph.py` |
-| 3 | Define graph node functions | `mental_wellness_graph.py` |
-| 4 | Define `route_after_decision` | `mental_wellness_graph.py` |
-| 5 | Add nodes and edges to `StateGraph` | `mental_wellness_graph.py` |
-| 6 | Compile graph as `app` | `mental_wellness_graph.py` |
-| 7 | Run with `run_wellness_check()` | `mental_wellness_graph.py` |
+| 1 | Define `CyberSecurityAnalysis` | `cybersecurity_risk_graph.py` |
+| 2 | Initialize `ChatOpenAI` | `cybersecurity_risk_graph.py` |
+| 3 | Define graph node functions | `cybersecurity_risk_graph.py` |
+| 4 | Define `route_after_decision` | `cybersecurity_risk_graph.py` |
+| 5 | Add nodes and edges to `StateGraph` | `cybersecurity_risk_graph.py` |
+| 6 | Compile graph as `agent` | `cybersecurity_risk_graph.py` |
+| 7 | Run with `run_cybersecurity_analysis()` | `cybersecurity_risk_graph.py` |
 
 ---
 
 ## Important Note
 
-This is a learning project, not a medical or therapy tool. The output is meant
-for general wellness practice suggestions only. For crisis situations, medical
-concerns, self-harm thoughts, or severe distress, users should contact local
-emergency services or a qualified mental health professional.
+This is a learning project, not a professional security audit tool. The output is
+meant for educational purposes and general awareness only. For production systems,
+critical infrastructure, or compliance requirements, consult a qualified
+cybersecurity professional or conduct a formal penetration test.
 
 ---
 

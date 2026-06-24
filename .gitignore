@@ -1,6 +1,6 @@
 .env
-venv/
+.venv/
 __pycache__/
 *.pyc
 .vscode/
-LANGGRAPH_TEACHING_GUIDE.md
+*.DS_Store
